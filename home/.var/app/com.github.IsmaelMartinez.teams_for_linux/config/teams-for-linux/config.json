@@ -1,3 +1,5 @@
 {
-  "customCSSLocation": "@HOME@/.local/state/caelestia/theme/teams.css"
+  "appearance": {
+    "cssLocation": "@HOME@/.local/state/caelestia/theme/teams.css"
+  }
 }
