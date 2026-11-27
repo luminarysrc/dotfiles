@@ -12,7 +12,8 @@ for c in root home; do
 done
 
 # / : no hourly snapshots (dnf pre/post pairs cover system changes); keep the last 10 pairs.
-snapper -c root set-config TIMELINE_CREATE=no NUMBER_CLEANUP=yes NUMBER_LIMIT=10 NUMBER_LIMIT_IMPORTANT=5 \
+snapper -c root set-config TIMELINE_CREATE=no TIMELINE_CLEANUP=yes TIMELINE_LIMIT_HOURLY=0 TIMELINE_LIMIT_DAILY=0 \
+  TIMELINE_LIMIT_WEEKLY=0 TIMELINE_LIMIT_MONTHLY=0 TIMELINE_LIMIT_YEARLY=0 NUMBER_CLEANUP=yes NUMBER_LIMIT=10 NUMBER_LIMIT_IMPORTANT=5 \
   SPACE_LIMIT=0.2 FREE_LIMIT=0.2
 # /home : hourly, keep 6 hourly + 7 daily + 2 weekly; nothing older.
 snapper -c home set-config TIMELINE_CREATE=yes TIMELINE_CLEANUP=yes TIMELINE_LIMIT_HOURLY=6 \
