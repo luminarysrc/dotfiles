@@ -3,6 +3,8 @@
 Fedora 45 KDE + [Caelestia](https://github.com/caelestia-dots) shell. Everything follows the wallpaper's
 Material You palette (Caelestia/matugen).
 
+![Desktop: kitty with fastfetch and the Caelestia logo, frosted Dolphin, btop, desktop clock, dock](screenshots/desktop.webp)
+
 ## What's here
 
 | Path | What |
