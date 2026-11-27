@@ -11,7 +11,6 @@ Material You palette (Caelestia/matugen).
 | `home/.config/caelestia/templates/` | Extra colour templates Caelestia renders on every wallpaper change: Zen chrome, YouTube Music (in Zen), Starship palette, SDDM |
 | `patches/` | Local changes to Caelestia's QML (dock look, subtle icon tint, borders, toasts) as diffs against upstream |
 | `zen/` | Zen browser `user.js` (tab unloading) and `userChrome`/`userContent.css` |
-| `vesktop/` | Vesktop theme selection |
 | `system/` | Root-level setup: zram, service trimming, COPRs/packages, boot splash, snapper |
 
 Look: Google Sans Flex (Cyrillic falls back to Golos Text), JetBrains Mono Nerd Font, Bibata Modern Classic

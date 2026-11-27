@@ -94,18 +94,12 @@ if [ -n "$ZP" ]; then
   ln -sf "$HOME/.local/state/caelestia/theme/ytmusic.css" "$Z/chrome/caelestia-ytmusic.css"
 fi
 
-# 6. Flatpak theming + Vesktop theme.
+# 6. Flatpak theming.
 say "flatpak"
 flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-config/gtk-4.0:ro \
   --filesystem=xdg-config/kdeglobals:ro --filesystem=xdg-data/color-schemes:ro \
   --filesystem=~/.icons:ro --filesystem=xdg-data/icons:ro \
   --env=XCURSOR_PATH="$HOME/.icons:/run/host/user-share/icons:/run/host/share/icons" \
   --env=XCURSOR_THEME=Bibata-Modern-Classic --env=XCURSOR_SIZE=24 || true
-if flatpak info --user dev.vencord.Vesktop >/dev/null 2>&1; then
-  V="$HOME/.var/app/dev.vencord.Vesktop/config/vesktop"; mkdir -p "$V/settings"
-  ln -sfn "$HOME/.config/vesktop/themes" "$V/themes"
-  [ -f "$V/settings/settings.json" ] || cp vesktop/settings.json "$V/settings/"
-  flatpak override --user --filesystem=xdg-config/vesktop/themes:ro dev.vencord.Vesktop
-fi
 
 say "done. Change the wallpaper once (or log out/in) so Caelestia renders the colour templates."

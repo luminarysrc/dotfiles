@@ -53,8 +53,6 @@ mkdir -p zen/chrome
 cp "$HOME/.zen/$ZP/user.js" zen/
 cp "$HOME/.zen/$ZP/chrome/userChrome.css" "$HOME/.zen/$ZP/chrome/userContent.css" zen/chrome/
 
-# Vesktop (Flatpak) theme selection.
-mkdir -p vesktop && cp "$HOME/.var/app/dev.vencord.Vesktop/config/vesktop/settings/settings.json" vesktop/ 2>/dev/null || true
 
 # Local patches to Caelestia's QML, as unified diffs against the *.orig copies.
 QS="$HOME/.config/quickshell/caelestia"
@@ -64,5 +62,5 @@ rm -rf patches && mkdir -p patches
   (cd "$QS" && diff -u --label "a/${f#./}" --label "b/${f#./}" "$o" "$f" > "$REPO/patches/$name" || true)
 done
 # No absolute home paths in the repo; install.sh puts the real one back.
-grep -rlF "$HOME" home zen vesktop 2>/dev/null | while read -r f; do sed -i "s|$HOME|@HOME@|g" "$f"; done
+grep -rlF "$HOME" home zen 2>/dev/null | while read -r f; do sed -i "s|$HOME|@HOME@|g" "$f"; done
 echo "synced. Review: git -C $REPO diff --stat"
