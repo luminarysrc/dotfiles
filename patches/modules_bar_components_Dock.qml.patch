@@ -1,0 +1,29 @@
+--- a/modules/bar/components/Dock.qml
++++ b/modules/bar/components/Dock.qml
+@@ -22,7 +22,7 @@
+ 
+     required property var bar
+ 
+-    property real spacing: Tokens.spacing.medium
++    property real spacing: Tokens.spacing.medium * 1.6
+ 
+     property real padding: Tokens.padding.medium
+ 
+@@ -34,7 +34,7 @@
+     readonly property real configuredItemSize: Math.max(16, Math.min(effectiveThickness, Config.bar.dock.iconSize || 32))
+     // Icon size of a dock item. Derived from the configured item size rather than the
+     // delegate's laid-out width, which is still 0 while the delegate is being created.
+-    readonly property real iconSize: Math.round(configuredItemSize * 0.7 / 2) * 2
++    readonly property real iconSize: Math.round(configuredItemSize * 1.0 / 2) * 2
+ 
+     function publishMinimizeGeometry(): void {
+         const win = QsWindow.window;
+@@ -248,7 +248,7 @@
+         property int maxVerticalItems: Math.max(0, Math.floor((availableSize - padding * 2 - itemSize * 0.5) / (itemSize + spacing)))
+         property real maxVerticalSize: maxVerticalItems >= 1 ? ((maxVerticalItems + 0.5) * itemSize + maxVerticalItems * spacing + padding * 2) : availableSize
+ 
+-        color: DockManager.count > 0 ? Colours.tPalette.m3surfaceContainer : Qt.alpha(Colours.tPalette.m3surfaceContainer, 0)
++        color: "transparent"
+         radius: Tokens.rounding.full
+         implicitWidth: bar.isHorizontal ? (__computedContentWidth + padding * 2) : bar.thickness
+         implicitHeight: bar.isHorizontal ? bar.thickness : (__computedContentWidth + padding * 2)

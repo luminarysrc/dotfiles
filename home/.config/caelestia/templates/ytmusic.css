@@ -1,0 +1,43 @@
+/* Rendered by Caelestia on every colour change; imported by Zen's chrome/userContent.css. */
+@-moz-document domain("music.youtube.com") {
+  html, body, ytmusic-app {
+    --ytmusic-general-background-a: #{{ surface.hex }} !important;
+    --ytmusic-general-background-b: #{{ surfaceContainerLow.hex }} !important;
+    --ytmusic-general-background-c: #{{ surfaceContainer.hex }} !important;
+    --ytmusic-brand-background-solid: #{{ surfaceContainer.hex }} !important;
+    --ytmusic-brand-background-translucent: #{{ surfaceContainer.hex }}e6 !important;
+    --ytmusic-background: #{{ surface.hex }} !important;
+    --ytmusic-text-primary: #{{ onSurface.hex }} !important;
+    --ytmusic-text-secondary: #{{ onSurfaceVariant.hex }} !important;
+    --ytmusic-play-button-icon-color: #{{ onPrimary.hex }} !important;
+    --yt-spec-call-to-action: #{{ primary.hex }} !important;
+    --paper-slider-active-color: #{{ primary.hex }} !important;
+    --paper-slider-knob-color: #{{ primary.hex }} !important;
+    --paper-slider-container-color: #{{ surfaceContainerHighest.hex }} !important;
+    background: #{{ surface.hex }} !important;
+  }
+  ytmusic-nav-bar, #nav-bar-background, #guide-wrapper, #mini-guide-background,
+  ytmusic-app-layout > [slot="guide"] {
+    background: #{{ surface.hex }} !important;
+    border-color: #{{ outlineVariant.hex }} !important;
+  }
+  ytmusic-player-bar, #player-bar-background {
+    background: #{{ surfaceContainer.hex }} !important;
+  }
+  ytmusic-player-page, #player-page {
+    background: #{{ surface.hex }} !important;
+  }
+  ytmusic-chip-cloud-chip-renderer[chip-style="STYLE_DEFAULT"] a,
+  ytmusic-chip-cloud-chip-renderer[is-selected] a {
+    background: #{{ surfaceContainerHigh.hex }} !important;
+    color: #{{ onSurface.hex }} !important;
+  }
+  ytmusic-chip-cloud-chip-renderer[is-selected] a {
+    background: #{{ primary.hex }} !important;
+    color: #{{ onPrimary.hex }} !important;
+  }
+  tp-yt-paper-slider #primaryProgress, #progress-bar #primaryProgress {
+    background: #{{ primary.hex }} !important;
+  }
+  ::selection { background: #{{ primaryContainer.hex }} !important; color: #{{ onPrimaryContainer.hex }} !important; }
+}

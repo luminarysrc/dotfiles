@@ -1,0 +1,21 @@
+
+# Rendered by Caelestia on every colour change; fish puts it after ~/.config/starship.toml.
+# Overrides Starship's named colours with the wallpaper's Material roles.
+[palettes.caelestia]
+blue = '#{{ primary.hex }}'
+cyan = '#{{ secondary.hex }}'
+purple = '#{{ tertiary.hex }}'
+magenta = '#{{ tertiary.hex }}'
+green = '#{{ success.hex }}'
+yellow = '#{{ tertiary.hex }}'
+red = '#{{ error.hex }}'
+white = '#{{ onSurface.hex }}'
+bright-blue = '#{{ primary.hex }}'
+bright-cyan = '#{{ secondary.hex }}'
+bright-purple = '#{{ tertiary.hex }}'
+bright-magenta = '#{{ tertiary.hex }}'
+bright-green = '#{{ success.hex }}'
+bright-yellow = '#{{ tertiary.hex }}'
+bright-red = '#{{ error.hex }}'
+bright-white = '#{{ onSurface.hex }}'
+bright-black = '#{{ outline.hex }}'

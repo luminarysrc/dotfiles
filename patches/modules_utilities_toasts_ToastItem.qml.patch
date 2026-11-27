@@ -1,0 +1,10 @@
+--- a/modules/utilities/toasts/ToastItem.qml
++++ b/modules/utilities/toasts/ToastItem.qml
+@@ -129,6 +129,7 @@
+                         return Colours.palette.m3onErrorContainer;
+                     return Colours.palette.m3onSurface;
+                 }
++                visible: text.length > 0
+                 opacity: 0.8
+                 wrapMode: Text.Wrap
+                 maximumLineCount: 6

@@ -1,0 +1,24 @@
+--- a/modules/drawers/Exclusions.qml
++++ b/modules/drawers/Exclusions.qml
+@@ -36,18 +36,18 @@
+ 
+     readonly property int leftExclusion: (root.bar.position === "left"
+         ? (root.bar.exclusiveZone + (dockPanelPosition === "left" ? dockPanelAdditionalExclusion : 0))
+-        : (dockPanelPosition === "left" ? (root.dockPanel && !root.dockPanel.disabled ? root.dockPanel.exclusiveZone : defaultBorderExclusion) : defaultBorderExclusion))
++        : (dockPanelPosition === "left" ? (root.dockPanel && !root.dockPanel.disabled ? root.dockPanel.exclusiveZone : 0) : 0))
+         + (root.reserveSidebar && root.bar.position === "right" ? root.sidebarWidth : 0)
+     readonly property int topExclusion: root.bar.position === "top"
+         ? (root.bar.exclusiveZone + (dockPanelPosition === "top" ? dockPanelAdditionalExclusion : 0))
+         : (dockPanelPosition === "top" ? (root.dockPanel && !root.dockPanel.disabled ? root.dockPanel.exclusiveZone : defaultBorderExclusion) : defaultBorderExclusion)
+     readonly property int rightExclusion: (root.bar.position === "right"
+         ? (root.bar.exclusiveZone + (dockPanelPosition === "right" ? dockPanelAdditionalExclusion : 0))
+-        : (dockPanelPosition === "right" ? (root.dockPanel && !root.dockPanel.disabled ? root.dockPanel.exclusiveZone : defaultBorderExclusion) : defaultBorderExclusion))
++        : (dockPanelPosition === "right" ? (root.dockPanel && !root.dockPanel.disabled ? root.dockPanel.exclusiveZone : 0) : 0))
+         + (root.reserveSidebar && root.bar.position !== "right" ? root.sidebarWidth : 0)
+     readonly property int bottomExclusion: root.bar.position === "bottom"
+         ? (root.bar.exclusiveZone + (dockPanelPosition === "bottom" ? dockPanelAdditionalExclusion : 0))
+-        : (dockPanelPosition === "bottom" ? (root.dockPanel && !root.dockPanel.disabled ? root.dockPanel.exclusiveZone : defaultBorderExclusion) : defaultBorderExclusion)
++        : (dockPanelPosition === "bottom" ? (root.dockPanel && !root.dockPanel.disabled ? root.dockPanel.exclusiveZone : 0) : 0)
+ 
+     readonly property real usableWidth: Math.max(100, root.screen.width - leftExclusion - rightExclusion)
+     readonly property real usableHeight: Math.max(100, root.screen.height - topExclusion - bottomExclusion)

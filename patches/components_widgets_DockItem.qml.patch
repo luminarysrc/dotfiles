@@ -1,0 +1,30 @@
+--- a/components/widgets/DockItem.qml
++++ b/components/widgets/DockItem.qml
+@@ -443,7 +443,8 @@
+                 width: Math.round(root.iconSize * root.currentScale)
+                 height: Math.round(root.iconSize * root.currentScale)
+                 source: visible ? icon.source : ""
+-                colour: Colours.palette.m3secondary
++                // Subtle tint (local patch 2026-11-27): ~35% of the wallpaper accent over near-white.
++                colour: Qt.tint(Colours.palette.m3onSurface, Qt.alpha(Colours.palette.m3primary, 0.35))
+                 layer.enabled: visible
+                 visible: root.recolourIcons
+             }
+@@ -479,7 +480,7 @@
+         StyledRect {
+             id: countBadge
+ 
+-            readonly property int badgeHeight: Math.max(12, Math.round(root.iconSize * root.currentScale * 0.55))
++            readonly property int badgeHeight: Math.max(12, Math.round(root.iconSize * root.currentScale * 0.45))
+             readonly property int dotSize: Math.max(6, Math.round(badgeHeight * 0.75))
+             readonly property bool asDot: (delegateItem.badge?.count ?? 0) <= 0
+ 
+@@ -491,7 +492,7 @@
+             anchors.right: iconContainer.right
+             anchors.top: iconContainer.top
+             anchors.rightMargin: Math.round((iconContainer.width - root.iconSize * root.currentScale) / 2) - Math.round(height * 0.25)
+-            anchors.topMargin: Math.round((iconContainer.height - root.iconSize * root.currentScale) / 2) - Math.round(height * 0.25)
++            anchors.topMargin: 0
+ 
+             Text {
+                 id: badgeLabel

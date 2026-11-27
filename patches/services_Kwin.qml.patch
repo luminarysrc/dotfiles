@@ -1,0 +1,11 @@
+--- a/services/Kwin.qml
++++ b/services/Kwin.qml
+@@ -545,7 +545,7 @@
+ 
+     onKbLayoutFullChanged: {
+         if (hadKeyboard && GlobalConfig.utilities.toasts.kbLayoutChanged)
+-            Toaster.toast(qsTr("Keyboard layout changed"), qsTr("Layout changed to: %1").arg(kbLayoutFull), "keyboard");
++            Toaster.toast(kbLayoutFull, "", "keyboard", Toast.Info, 1200);
+         hadKeyboard = kbLayoutFull.length > 0;
+     }
+     onWorkspacesChanged: root.refreshWindows()
