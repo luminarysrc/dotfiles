@@ -35,6 +35,9 @@ cp -r "$HERE/plymouth/caelestia" /usr/share/plymouth/themes/
 restorecon -R /usr/share/plymouth/themes/caelestia 2>/dev/null
 plymouth-set-default-theme -R caelestia && ok "boot splash"
 
+# GRUB theme
+bash "$HERE/grub/install-grub-theme.sh"
+
 # Snapshots
 bash "$HERE/snapper-setup.sh"
 echo "Reboot to finish."

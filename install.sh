@@ -74,7 +74,7 @@ $K --group Round-Corners --key DisableRoundMaximize true; $K --group Round-Corne
 $K --group Round-Corners --key DisableRoundFullScreen true
 $K --group Effect-better-blur-dx --key CornerRadius 16; $K --group Effect-better-blur-dx --key BlurMenus true
 $K --group Effect-better-blur-dx --key BlurDocks true; $K --group Effect-better-blur-dx --key BlurMatching true
-$K --group Effect-better-blur-dx --key WindowClasses foot
+$K --group Effect-better-blur-dx --key WindowClasses "$(printf 'foot\ndolphin\nsystemsettings')"
 if [ -e /usr/lib64/qt6/plugins/kwin/effects/plugins/better_blur_dx.so ]; then
   $K --group Plugins --key blurEnabled false; $K --group Plugins --key better_blur_dxEnabled true
 fi

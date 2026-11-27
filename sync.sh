@@ -14,6 +14,8 @@ FILES=(
   .config/fish/functions/fix_konsole_colors.fish
   .config/starship.toml
   .config/fastfetch/config.jsonc
+  .config/fastfetch/caelestia-logo.txt
+  .config/darklyrc
   .config/btop/btop.conf
   .config/caelestia/cli.json
   .config/caelestia/keybinds.json

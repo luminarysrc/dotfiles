@@ -12,11 +12,11 @@ Material You palette (Caelestia/matugen).
 | `home/.local/bin/caelestia-telegram` | Builds a Telegram Desktop theme (colours + blurred wallpaper) from the scheme on every colour change; key map from [wal-telegram](https://github.com/guillaumeboehm/wal-telegram) (MIT) |
 | `patches/` | Local changes to Caelestia's QML (dock look, subtle icon tint, borders, toasts) as diffs against upstream |
 | `zen/` | Zen browser `user.js` (tab unloading) and `userChrome`/`userContent.css` |
-| `system/` | Root-level setup: zram, service trimming, COPRs/packages, boot splash, snapper |
+| `system/` | Root-level setup: zram, service trimming, COPRs/packages, boot splash, GRUB theme, snapper |
 
 Look: Google Sans Flex (Cyrillic falls back to Golos Text), JetBrains Mono Nerd Font, Bibata Modern Classic
 cursor, YAMIS icons (monochrome; the dock tints them slightly with the accent), Klassy "Material" title bars,
-16 px rounded corners + Better Blur DX.
+16 px rounded corners + Better Blur DX, translucent Dolphin sidebar (Darkly), Caelestia logo in fastfetch.
 
 ## Use
 
