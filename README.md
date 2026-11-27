@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="dotfiles logo" width="128" height="128">
+</p>
+
 # dotfiles
 
 Fedora 45 KDE + [Caelestia](https://github.com/caelestia-dots) shell. Everything follows the wallpaper's
