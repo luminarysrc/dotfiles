@@ -1,0 +1,36 @@
+# dotfiles
+
+Fedora 45 KDE + [Caelestia](https://github.com/caelestia-dots) shell. Everything follows the wallpaper's
+Material You palette (Caelestia/matugen).
+
+## What's here
+
+| Path | What |
+|---|---|
+| `home/` | Configs, mirrored relative to `$HOME`: kitty, foot, fish, starship, fastfetch, btop, Caelestia (`shell.json`, templates), Klassy, fontconfig, GTK, cursor |
+| `home/.config/caelestia/templates/` | Extra colour templates Caelestia renders on every wallpaper change: Zen chrome, YouTube Music (in Zen), Starship palette, SDDM |
+| `patches/` | Local changes to Caelestia's QML (dock look, subtle icon tint, borders, toasts) as diffs against upstream |
+| `zen/` | Zen browser `user.js` (tab unloading) and `userChrome`/`userContent.css` |
+| `vesktop/` | Vesktop theme selection |
+| `system/` | Root-level setup: zram, service trimming, COPRs/packages, boot splash, snapper |
+
+Look: Google Sans Flex (Cyrillic falls back to Golos Text), JetBrains Mono Nerd Font, Bibata Modern Classic
+cursor, YAMIS icons (monochrome; the dock tints them slightly with the accent), Klassy "Material" title bars,
+16 px rounded corners + Better Blur DX.
+
+## Use
+
+```sh
+./sync.sh                         # copy live configs into the repo (calendar URLs stripped), then git diff / commit
+./install.sh                      # apply to this user (backs up replaced files to ~/.dotfiles-backup/)
+sudo bash system/install-system.sh  # root bits on a fresh install, then reboot
+sudo bash system/snapper-setup.sh   # snapshots only
+```
+
+After a Caelestia update overwrites the QML, run `./install.sh` again: the patches are re-applied, or skipped
+with a message if upstream changed that file.
+
+## Not stored
+
+Private calendar feed URLs in `shell.json` (blanked by `sync.sh`, kept from the machine by `install.sh`),
+fonts and the cursor (downloaded by `install.sh`), wallpapers.
