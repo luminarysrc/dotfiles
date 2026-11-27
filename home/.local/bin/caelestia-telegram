@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Build a Telegram Desktop theme from Caelestia's current Material You scheme.
+
+Key map: colors.wt-constants from wal-telegram (MIT, see LICENSE.wal-telegram), fed with Material
+roles instead of pywal's 16 terminal colours. Shade/alpha maths follow wal-telegram.
+Output: ~/.local/share/caelestia-telegram/Caelestia.tdesktop-theme (open it in Telegram to apply).
+Run by Caelestia's theme.postHook on every colour change.
+"""
+import json, pathlib, re, subprocess, tempfile, zipfile
+
+HOME = pathlib.Path.home()
+DATA = HOME / ".local/share/caelestia-telegram"
+c = json.loads((HOME / ".local/state/caelestia/scheme.json").read_text())["colours"]
+h = lambda role: "#" + c[role].lower()
+
+# pywal slot -> Material role. Slot 2 fills selected chats/buttons under light text, so it is a container.
+base = {
+    0: h("surface"), 1: h("secondaryContainer"), 2: h("primaryContainer"), 3: h("tertiary"),
+    4: h("secondary"), 5: h("tertiary"), 6: h("primary"), 7: h("onSurface"), 8: h("outline"),
+    9: h("error"), 10: h("primary"), 11: h("tertiary"), 12: h("secondary"), 13: h("tertiary"),
+    14: h("primary"), 15: h("onSurface"),
+}
+
+def shade(hexc, pct, lighter):
+    out = []
+    for i in (1, 3, 5):
+        v = int(hexc[i:i + 2], 16)
+        d = v * (pct // 10) // 10
+        out.append(min(255, v + d) if lighter else v - d)
+    return "#" + "".join(f"{x:02x}" for x in out)
+
+lines = []
+for i, col in base.items():
+    lines.append(f"color{i}: {col};")
+    for p in range(10, 100, 10):
+        lines.append(f"colorLighter{i}_{p}: {shade(col, p, True)};")
+        lines.append(f"colorDarker{i}_{p}: {shade(col, p, False)};")
+    for a in "00 11 22 33 44 55 66 77 88 99 aa bb cc dd ee".split():
+        lines.append(f"colorAlpha{i}_{a}: {col}{a};")
+
+const = (DATA / "colors.wt-constants").read_text()
+# Sender names must stay light on the dark background (slots 1/2 are dark containers here).
+names = {1: "primary", 2: "tertiary", 3: "secondary", 4: "error", 5: "primaryFixedDim",
+         6: "tertiaryFixedDim", 7: "onSurfaceVariant", 8: "outline"}
+for n, role in names.items():
+    col = h(role) if role in c else h("primary")
+    const = re.sub(rf"^historyPeer{n}NameFg:.*$", f"historyPeer{n}NameFg: {col};", const, flags=re.M)
+theme = "\n".join(lines) + "\n\n" + const
+
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = pathlib.Path(tmp)
+    bg = tmp / "background.jpg"
+    wp = (HOME / ".local/state/caelestia/wallpaper/path.txt").read_text().strip()
+    try:
+        # Blurred, darkened wallpaper as chat background, kept under 1 MB as Telegram expects.
+        subprocess.run(["magick", wp, "-resize", "1920x1080^", "-gravity", "center", "-extent", "1920x1080",
+                        "-blur", "0x18", "-fill", h("surface"), "-colorize", "45%", "-quality", "82", str(bg)],
+                       check=True, capture_output=True)
+    except Exception:
+        subprocess.run(["magick", "-size", "256x256", f"xc:{base[0]}", str(bg)], check=True)
+    out = DATA / "Caelestia.tdesktop-theme"
+    part = out.with_suffix(".part")
+    with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("colors.tdesktop-theme", theme)
+        z.write(bg, "background.jpg")
+    part.replace(out)
+print(out)

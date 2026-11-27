@@ -23,6 +23,9 @@ FILES=(
   .config/gtk-3.0/settings.ini
   .config/gtk-4.0/settings.ini
   .icons/default/index.theme
+  .local/bin/caelestia-telegram
+  .local/share/caelestia-telegram/colors.wt-constants
+  .local/share/caelestia-telegram/LICENSE.wal-telegram
 )
 rm -rf home && mkdir -p home
 for f in "${FILES[@]}"; do
