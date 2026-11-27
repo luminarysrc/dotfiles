@@ -101,5 +101,7 @@ flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-conf
   --filesystem=~/.icons:ro --filesystem=xdg-data/icons:ro \
   --env=XCURSOR_PATH="$HOME/.icons:/run/host/user-share/icons:/run/host/share/icons" \
   --env=XCURSOR_THEME=Bibata-Modern-Classic --env=XCURSOR_SIZE=24 || true
+# Teams for Linux reads the Caelestia-rendered teams.css (customCSSLocation in its config.json).
+flatpak override --user --filesystem="$HOME/.local/state/caelestia/theme:ro" com.github.IsmaelMartinez.teams_for_linux 2>/dev/null || true
 
 say "done. Change the wallpaper once (or log out/in) so Caelestia renders the colour templates."

@@ -1,0 +1,46 @@
+/* Rendered by Caelestia on every colour change; loaded by Teams for Linux (customCSSLocation).
+   New Teams uses Fluent UI v9 tokens, so overriding them recolours most of the app.
+   Works best with Teams set to its Dark theme. */
+:root, .fui-FluentProvider, [class*="fui-FluentProvider"] {
+  --colorNeutralBackground1: #{{ surfaceContainerLow.hex }} !important;
+  --colorNeutralBackground1Hover: #{{ surfaceContainer.hex }} !important;
+  --colorNeutralBackground1Pressed: #{{ surfaceContainerHigh.hex }} !important;
+  --colorNeutralBackground1Selected: #{{ surfaceContainerHigh.hex }} !important;
+  --colorNeutralBackground2: #{{ surface.hex }} !important;
+  --colorNeutralBackground2Hover: #{{ surfaceContainer.hex }} !important;
+  --colorNeutralBackground3: #{{ surfaceContainerLowest.hex }} !important;
+  --colorNeutralBackground3Hover: #{{ surfaceContainer.hex }} !important;
+  --colorNeutralBackground4: #{{ surfaceContainerLowest.hex }} !important;
+  --colorNeutralBackground5: #{{ surfaceContainerLowest.hex }} !important;
+  --colorNeutralBackground6: #{{ surfaceContainer.hex }} !important;
+  --colorNeutralCardBackground: #{{ surfaceContainer.hex }} !important;
+  --colorNeutralCardBackgroundHover: #{{ surfaceContainerHigh.hex }} !important;
+  --colorSubtleBackgroundHover: #{{ surfaceContainerHigh.hex }} !important;
+  --colorSubtleBackgroundPressed: #{{ surfaceContainerHighest.hex }} !important;
+  --colorSubtleBackgroundSelected: #{{ surfaceContainerHigh.hex }} !important;
+
+  --colorNeutralForeground1: #{{ onSurface.hex }} !important;
+  --colorNeutralForeground2: #{{ onSurfaceVariant.hex }} !important;
+  --colorNeutralForeground3: #{{ outline.hex }} !important;
+  --colorNeutralForeground4: #{{ outline.hex }} !important;
+  --colorNeutralStroke1: #{{ outlineVariant.hex }} !important;
+  --colorNeutralStroke2: #{{ outlineVariant.hex }} !important;
+  --colorNeutralStroke3: #{{ surfaceContainerHigh.hex }} !important;
+
+  --colorBrandBackground: #{{ primary.hex }} !important;
+  --colorBrandBackgroundHover: #{{ primaryFixedDim.hex }} !important;
+  --colorBrandBackgroundPressed: #{{ primaryFixedDim.hex }} !important;
+  --colorBrandBackgroundSelected: #{{ primary.hex }} !important;
+  --colorBrandBackground2: #{{ primaryContainer.hex }} !important;
+  --colorCompoundBrandBackground: #{{ primary.hex }} !important;
+  --colorCompoundBrandForeground1: #{{ primary.hex }} !important;
+  --colorCompoundBrandStroke: #{{ primary.hex }} !important;
+  --colorBrandForeground1: #{{ primary.hex }} !important;
+  --colorBrandForeground2: #{{ primary.hex }} !important;
+  --colorBrandForegroundLink: #{{ primary.hex }} !important;
+  --colorBrandStroke1: #{{ primary.hex }} !important;
+  --colorNeutralForegroundOnBrand: #{{ onPrimary.hex }} !important;
+  --colorNeutralForegroundInverted: #{{ onPrimary.hex }} !important;
+  --colorStrokeFocus2: #{{ primary.hex }} !important;
+}
+::selection { background: #{{ primaryContainer.hex }} !important; color: #{{ onPrimaryContainer.hex }} !important; }

@@ -8,7 +8,7 @@ Material You palette (Caelestia/matugen).
 | Path | What |
 |---|---|
 | `home/` | Configs, mirrored relative to `$HOME`: kitty, foot, fish, starship, fastfetch, btop, Caelestia (`shell.json`, templates), Klassy, fontconfig, GTK, cursor |
-| `home/.config/caelestia/templates/` | Extra colour templates Caelestia renders on every wallpaper change: Zen chrome, YouTube Music (in Zen), Starship palette, SDDM |
+| `home/.config/caelestia/templates/` | Extra colour templates Caelestia renders on every wallpaper change: Zen chrome, YouTube Music (in Zen), Teams for Linux, Starship palette, SDDM |
 | `home/.local/bin/caelestia-telegram` | Builds a Telegram Desktop theme (colours + blurred wallpaper) from the scheme on every colour change; key map from [wal-telegram](https://github.com/guillaumeboehm/wal-telegram) (MIT) |
 | `patches/` | Local changes to Caelestia's QML (dock look, subtle icon tint, borders, toasts) as diffs against upstream |
 | `zen/` | Zen browser `user.js` (tab unloading) and `userChrome`/`userContent.css` |

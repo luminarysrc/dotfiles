@@ -26,6 +26,7 @@ FILES=(
   .local/bin/caelestia-telegram
   .local/share/caelestia-telegram/colors.wt-constants
   .local/share/caelestia-telegram/LICENSE.wal-telegram
+  .var/app/com.github.IsmaelMartinez.teams_for_linux/config/teams-for-linux/config.json
 )
 rm -rf home && mkdir -p home
 for f in "${FILES[@]}"; do
