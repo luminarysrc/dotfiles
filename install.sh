@@ -104,4 +104,7 @@ flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-conf
 # Teams for Linux reads the Caelestia-rendered teams.css (customCSSLocation in its config.json).
 flatpak override --user --filesystem="$HOME/.local/state/caelestia/theme:ro" com.github.IsmaelMartinez.teams_for_linux 2>/dev/null || true
 
+# MangoHud reads the Caelestia-rendered config (colours follow the wallpaper).
+mkdir -p "$HOME/.config/MangoHud" && ln -sf "$HOME/.local/state/caelestia/theme/MangoHud.conf" "$HOME/.config/MangoHud/MangoHud.conf"
+
 say "done. Change the wallpaper once (or log out/in) so Caelestia renders the colour templates."

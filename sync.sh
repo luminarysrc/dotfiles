@@ -19,6 +19,7 @@ FILES=(
   .config/caelestia/keybinds.json
   .config/caelestia/monitors/HDMI-A-1/shell.json
   .config/klassy/klassyrc
+  .config/gamemode.ini
   .config/fontconfig/conf.d/60-google-sans-cyrillic.conf
   .config/gtk-3.0/settings.ini
   .config/gtk-4.0/settings.ini
