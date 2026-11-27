@@ -12,6 +12,10 @@ printf '[zram0]\nzram-size = 12288\ncompression-algorithm = zstd\n' > /etc/syste
 printf 'vm.swappiness = 120\n' > /etc/sysctl.d/99-zram-swappiness.conf
 ok "zram 12 GB, swappiness 120 (after reboot)"
 
+# inotify: Fedora's 128 instances runs out with IDEs + Quickshell + KDE (watches are fine)
+printf 'fs.inotify.max_user_instances = 1024\n' > /etc/sysctl.d/99-inotify.conf
+sysctl -q --system && ok "inotify instances 1024"
+
 # Services that do nothing on a bare-metal AMD desktop without LVM/RAID/iSCSI/modem
 for s in qemu-guest-agent vboxservice vmtoolsd vgauthd intel_lpmd thermald nvidia-powerd \
          livesys livesys-late plasma-setup iscsi-onboot iscsi-starter stratisd mdmonitor \
