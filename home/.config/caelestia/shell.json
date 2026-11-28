@@ -1,7 +1,8 @@
 {
     "ai": {
         "claudeCodeEffort": "low",
-        "defaultProvider": "claude-code"
+        "defaultProvider": "claude-code",
+        "showCaelestiaMode": false
     },
     "appearance": {
         "blur": true,
@@ -40,7 +41,6 @@
                 "kitty",
                 "dev.zed.Zed",
                 "antigravity-ide",
-                "com.microsoft.VSCode",
                 "jetbrains-toolbox",
                 "io.github.shiftey.Desktop",
                 "org.remmina.Remmina"
@@ -253,7 +253,10 @@
         }
     },
     "dashboard": {
-        "showOnHover": true
+        "showNotes": false,
+        "showOnHover": true,
+        "showTerminal": false,
+        "useMediaShapes": true
     },
     "general": {
         "apps": {
@@ -261,7 +264,8 @@
                 "kitty"
             ]
         },
-        "checkUpdates": false
+        "checkUpdates": false,
+        "krohnkiteEnabled": false
     },
     "launcher": {
         "favouriteApps": [
@@ -279,13 +283,15 @@
             "io.github.shiftey.Desktop",
             "com.github.IsmaelMartinez.teams_for_linux",
             "org.keepassxc.KeePassXC",
-            "chromium-browser"
+            "chromium-browser",
+            "com.github.wwmm.easyeffects"
         ],
         "hiddenApps": [
             "^antigravity$"
         ]
     },
     "osd": {
+        "hideDelay": 2000,
         "showOnHover": false
     },
     "overview": {

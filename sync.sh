@@ -17,6 +17,7 @@ FILES=(
   .config/fastfetch/caelestia-logo.txt
   .config/darklyrc
   .config/btop/btop.conf
+  .config/cava/config
   .config/caelestia/cli.json
   .config/caelestia/keybinds.json
   .config/caelestia/monitors/HDMI-A-1/shell.json
@@ -67,6 +68,7 @@ rm -rf patches && mkdir -p patches
 (cd "$QS" && find . -name '*.orig' | sort) | while read -r o; do
   f=${o%.orig}; name=$(echo "${f#./}" | tr / _).patch
   (cd "$QS" && diff -u --label "a/${f#./}" --label "b/${f#./}" "$o" "$f" > "$REPO/patches/$name" || true)
+  [ -s "$REPO/patches/$name" ] || rm -f "$REPO/patches/$name"
 done
 # No absolute home paths in the repo; install.sh puts the real one back.
 grep -rlF "$HOME" home zen 2>/dev/null | while read -r f; do sed -i "s|$HOME|@HOME@|g" "$f"; done

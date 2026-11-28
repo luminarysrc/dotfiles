@@ -3,6 +3,6 @@
         "postHook": "sudo -n /usr/share/sddm/themes/caelestia/scripts/sync.sh --posthook"
     },
     "theme": {
-        "postHook": "sudo -n /usr/share/sddm/themes/caelestia/scripts/sync.sh --posthook; (@HOME@/.local/bin/caelestia-telegram >/dev/null 2>&1 &)"
+        "postHook": "sudo -n /usr/share/sddm/themes/caelestia/scripts/sync.sh --posthook; (@HOME@/.local/bin/caelestia-telegram >/dev/null 2>&1 &); pkill -USR2 -x cava"
     }
 }
