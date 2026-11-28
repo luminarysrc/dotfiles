@@ -36,6 +36,23 @@ sudo bash system/snapper-setup.sh   # snapshots only
 After a Caelestia update overwrites the QML, run `./install.sh` again: the patches are re-applied, or skipped
 with a message if upstream changed that file.
 
+## Apps that follow the wallpaper:
+- Caelestia shell (bar, dashboard, launcher, notifications)
+- KDE Plasma + Qt apps (Dolphin, System Settings…)
+- GTK apps
+- kitty
+- btop
+- cava
+- Starship
+- fastfetch
+- Zed
+- VS Code
+- Zen browser + YouTube Music
+- Telegram
+- Microsoft Teams
+- MangoHud
+- SDDM login screen
+
 ## Not stored
 
 Private calendar feed URLs in `shell.json` (blanked by `sync.sh`, kept from the machine by `install.sh`),
