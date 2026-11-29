@@ -9,6 +9,12 @@ Material You palette (Caelestia/matugen).
 
 ![Desktop: kitty with fastfetch and the Caelestia logo, frosted Dolphin, btop, desktop clock, dock](screenshots/desktop.webp)
 
+Same windows, three wallpapers: the bar, btop, micro, fastfetch and the prompt all recolour.
+
+| | | |
+|---|---|---|
+| ![Red wallpaper: btop, micro and fastfetch in red tones](screenshots/red.webp) | ![Green wallpaper: the same windows in green tones](screenshots/green.webp) | ![Dark ASCII-art wallpaper with the default palette](screenshots/dark.webp) |
+
 ## What's here
 
 | Path | What |
