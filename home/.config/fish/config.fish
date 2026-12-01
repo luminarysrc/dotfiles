@@ -11,7 +11,7 @@ if status is-interactive
 
     # Direnv + Zoxide
     command -v direnv &> /dev/null && direnv hook fish | source
-    command -v zoxide &> /dev/null && zoxide init fish --cmd cd | source
+    command -v zoxide &> /dev/null && zoxide init fish --cmd cd | string replace -- '<$__fish_data_dir/functions/cd.fish' '(functions --no-details cd | string collect)' | source  # fish 4 embeds cd; zoxide 0.9.8 reads the old path
 
     # Better ls
     command -v eza &> /dev/null && alias ls='eza --icons --group-directories-first -1'

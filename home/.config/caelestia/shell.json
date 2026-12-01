@@ -35,6 +35,7 @@
                 "zen-browser",
                 "org.kde.dolphin",
                 "systemsettings",
+                "io.github.nolight132.sonora",
                 "org.telegram.desktop",
                 "com.discordapp.Discord",
                 "com.github.IsmaelMartinez.teams_for_linux",
@@ -43,7 +44,8 @@
                 "antigravity-ide",
                 "jetbrains-toolbox",
                 "io.github.shiftey.Desktop",
-                "org.remmina.Remmina"
+                "org.remmina.Remmina",
+                "scrcpy-phone"
             ],
             "previewOnDesktop": false,
             "recolourIcons": true
@@ -284,7 +286,9 @@
             "com.github.IsmaelMartinez.teams_for_linux",
             "org.keepassxc.KeePassXC",
             "chromium-browser",
-            "com.github.wwmm.easyeffects"
+            "com.github.wwmm.easyeffects",
+            "io.github.nolight132.sonora",
+            "scrcpy-phone"
         ],
         "hiddenApps": [
             "^antigravity$"
